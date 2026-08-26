@@ -1,0 +1,19 @@
+[package]
+name = "clipboard-cli"
+version = "0.2.0"
+edition = "2024"
+description = "剪切板管理器命令行工具（clipboard-core 的薄壳）"
+
+[[bin]]
+name = "clipboard-manager"
+path = "src/main.rs"
+
+[dependencies]
+clipboard-core = { path = "../core" }
+clap = { version = "4", features = ["derive"] }
+anyhow = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+env_logger = "0.11"

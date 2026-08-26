@@ -1,0 +1,16 @@
+[package]
+name = "clipboard-gui"
+version = "0.2.0"
+edition = "2024"
+description = "剪切板管理器桌面应用（egui/eframe，纯 Rust，无 Node/WebView）"
+
+[[bin]]
+name = "clipboard-gui"
+path = "src/main.rs"
+
+[dependencies]
+clipboard-core = { path = "../core" }
+eframe = "0.36"
+chrono = { workspace = true }
+log = { workspace = true }
+env_logger = "0.11"

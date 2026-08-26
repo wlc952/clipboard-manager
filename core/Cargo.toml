@@ -1,0 +1,28 @@
+[package]
+name = "clipboard-core"
+version = "0.2.0"
+edition = "2024"
+description = "剪切板管理器核心引擎：模型、存储、配置、隐私过滤、历史服务、监控"
+
+[lib]
+name = "clipboard_core"
+path = "src/lib.rs"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+rusqlite = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+dirs = { workspace = true }
+arboard = { workspace = true }
+log = { workspace = true }
+
+# macOS 专用：前台应用 bundle id 检测（NSWorkspace）与 changeCount 优化（NSPasteboard）。
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-app-kit = { version = "0.3", features = ["NSWorkspace", "NSRunningApplication", "NSPasteboard"] }
+
+[dev-dependencies]
+tempfile = "3"
